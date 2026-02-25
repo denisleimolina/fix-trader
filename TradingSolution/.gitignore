@@ -1,0 +1,34 @@
+### JetBrains Rider / IntelliJ ###
+.idea/
+*.iws
+*.iml
+*.ipr
+*.DotSettings.user
+
+### VS Code ###
+.vscode/
+
+### .NET & C# ###
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+### QuickFIX — logs e store de sessão FIX ###
+**/log/
+**/store/
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+### OS files ###
+.DS_Store
+Thumbs.db
