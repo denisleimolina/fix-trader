@@ -31,18 +31,52 @@ Isso iniciará:
 - **grafana**: Visualização de dashboards (Porta 3000).
 
 ### 3. Simulação de Tráfego
-Para testar o funcionamento automaticamente:
+O script `simulate_traffic.py` agora possui dois modos:
+
+- Modo de cenários (padrão): valida regras de prioridade/ordenação
 ```bash
 cd TradingSolution
 pip install requests
-python simulate_traffic.py
+python simulate_traffic.py            # executa os cenários (padrão)
+python simulate_traffic.py test       # equivalente ao padrão
 ```
+
+  Cenários cobertos:
+  - Prioridade de tempo para ordens com mesmo preço (FIFO por `CreatedAt`).
+  - Ordenação por preço crescente dentro do mesmo `Symbol` e `Side`.
+
+- Modo de simulação contínua: tráfego aleatório com inclusão/cancelamento e snapshots
+```bash
+python simulate_traffic.py simulate
+```
+
+Os endpoints usados pelo script estão expostos no `client` (porta 8082):
+- `POST /order` — cria ordem
+- `DELETE /order/{clOrdId}?symbol=SYMB&side=1|2` — cancela
+- `GET /snapshot` — retorna o livro consolidado
 
 ### 4. Verificação de Métricas e Logs
 - **Logs:** `docker compose logs -f client server`
 - **Métricas Brutas:** `http://localhost:8082/metrics` (Client) e `http://localhost:8081/metrics` (Server).
 - **Prometheus:** `http://localhost:9090`
 - **Grafana:** `http://localhost:3000` (Login: admin / Senha: admin)
+
+## Snapshot do Livro de Ordens
+O endpoint `GET /snapshot` agora retorna uma lista de objetos com o formato:
+```json
+{
+  "symbol": "PETR4",
+  "side": "Buy" | "Sell",
+  "quantity": 111,
+  "price": 30.50
+}
+```
+
+Regras de ordenação aplicadas no snapshot:
+1. `Symbol` (A→Z)
+2. `Side` (Buy antes de Sell)
+3. `Price` (crescente)
+4. `CreatedAt` (mais antigo primeiro, para mesmo preço)
 
 ## Observabilidade (OpenTelemetry)
 O projeto exporta as seguintes métricas:

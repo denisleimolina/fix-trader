@@ -16,6 +16,7 @@
 *.userosscache
 *.sln.docstates
 *.suo
+*.deb
 
 ### QuickFIX — logs e store de sessão FIX ###
 **/log/

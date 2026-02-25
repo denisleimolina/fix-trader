@@ -15,10 +15,16 @@ public record Order(
     DateTime CreatedAt
 );
 
+public record OrderSnapshotDto(
+    string Symbol,
+    string Side,
+    int Quantity,
+    decimal Price
+);
 public interface IOrderBook
 {
     bool AddOrder(Order order, out string errorMessage);
     bool CancelOrder(string clOrdId);
-    IEnumerable<Order> GetSnapshot();
+    IEnumerable<OrderSnapshotDto> GetSnapshot();
 }
     

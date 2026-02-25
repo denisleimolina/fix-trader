@@ -44,13 +44,19 @@ public class OrderBook : IOrderBook
         return _orders.TryRemove(clOrdId, out _);
     }
 
-    public IEnumerable<Order> GetSnapshot()
+    public IEnumerable<OrderSnapshotDto> GetSnapshot()
     {
         return _orders.Values
             .OrderBy(o => o.Symbol)
             .ThenBy(o => o.Side)
             .ThenBy(o => o.Price)
-            .ThenBy(o => o.CreatedAt);
+            .ThenBy(o => o.CreatedAt)
+            .Select(o => new OrderSnapshotDto(
+                o.Symbol,
+                o.Side.ToString(),
+                o.Quantity,
+                o.Price
+            ));
     }
 }
 
