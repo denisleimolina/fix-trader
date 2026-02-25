@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trading.Common", "Trading.Common\Trading.Common.csproj", "{1399BD0E-1924-41C5-A70F-FCB9F48C5B2B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trading.Client", "Trading.Client\Trading.Client.csproj", "{289E703F-C0D5-4527-B9E0-41214F84E58D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trading.Server", "Trading.Server\Trading.Server.csproj", "{7D2C295F-656A-43B9-9B61-A9C49121E442}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1399BD0E-1924-41C5-A70F-FCB9F48C5B2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1399BD0E-1924-41C5-A70F-FCB9F48C5B2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1399BD0E-1924-41C5-A70F-FCB9F48C5B2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1399BD0E-1924-41C5-A70F-FCB9F48C5B2B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{289E703F-C0D5-4527-B9E0-41214F84E58D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{289E703F-C0D5-4527-B9E0-41214F84E58D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{289E703F-C0D5-4527-B9E0-41214F84E58D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{289E703F-C0D5-4527-B9E0-41214F84E58D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D2C295F-656A-43B9-9B61-A9C49121E442}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D2C295F-656A-43B9-9B61-A9C49121E442}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D2C295F-656A-43B9-9B61-A9C49121E442}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D2C295F-656A-43B9-9B61-A9C49121E442}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

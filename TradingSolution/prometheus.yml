@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 2s
+  
+scrape_configs: 
+  - job_name: 'trading-server'
+    metrics_path: /metrics
+    static_configs: 
+      - targets: ['server:8080'] 
+  - job_name: 'trading-client'
+    metrics_path: /metrics
+    static_configs: 
+      - targets: ['client:8080']
+      
